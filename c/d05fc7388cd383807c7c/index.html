@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>ZenoFlow</title></head>
+<body style="font:17px -apple-system,sans-serif;margin:24px;color:#1b1b1b;background:#fff"><p id="m">Opening...</p><script>
+(async()=>{const m=document.getElementById('m'),slot='k:'+location.pathname;
+let k=location.hash.slice(1);
+try{if(/^[\w-]{43}$/.test(k))localStorage.setItem(slot,k);else k=localStorage.getItem(slot)||''}catch(e){}
+if(!/^[\w-]{43}$/.test(k)){m.textContent='This link is missing its last part. Open the full link from your text.';return}
+const b=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+try{const r=await fetch('d.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
+const d=b((await r.text()).trim()),key=await crypto.subtle.importKey('raw',b(k+'='),'AES-GCM',false,['decrypt']);
+const h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},key,d.slice(12)));
+document.open();document.write(h);document.close()}
+catch(e){m.textContent='This page could not load. Pull down to refresh.'}})()
+</script></body></html>
